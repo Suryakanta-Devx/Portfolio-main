@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #c6ff00;
+  --font-display: "Archivo", "Arial Black", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+}
+
+html {
+  background: #000;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.silver-text {
+  background: linear-gradient(180deg, #ffffff 15%, #9aa1ae 60%, #4b5262 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* extra room so the tops of big letters are not cut off */
+  padding-top: 0.12em;
+  padding-bottom: 0.12em;
+  margin-top: -0.12em;
+  margin-bottom: -0.12em;
+}
+
+.spotlight {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.07) 0,
+    rgba(255, 255, 255, 0.03) 28%,
+    transparent 55%
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+/* ---------- skills marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 120s linear infinite;
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- glowing background (Let's talk) ---------- */
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.25;
+}
+
+.glow-a {
+  width: 40vw;
+  height: 40vw;
+  min-width: 260px;
+  min-height: 260px;
+  background: var(--color-lime);
+  top: -10%;
+  left: -10%;
+  animation: float-a 14s ease-in-out infinite alternate;
+}
+
+.glow-b {
+  width: 35vw;
+  height: 35vw;
+  min-width: 240px;
+  min-height: 240px;
+  background: #7c5cff;
+  bottom: -10%;
+  right: -5%;
+  animation: float-b 18s ease-in-out infinite alternate;
+}
+
+@keyframes float-a {
+  to {
+    transform: translate(30vw, 15vh) scale(1.2);
+  }
+}
+
+@keyframes float-b {
+  to {
+    transform: translate(-25vw, -10vh) scale(1.15);
+  }
+}
+
+/* ---------- scan line ---------- */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-lime);
+  box-shadow: 0 0 18px 4px rgba(198, 255, 0, 0.7);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.scan-up {
+  animation: scanUp 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.scan-down {
+  animation: scanDown 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes scanUp {
+  0% {
+    top: 100%;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes scanDown {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* ---------- respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .glow-blob {
+    animation: none;
+  }
+
+  .scan-up,
+  .scan-down {
+    animation: none;
+    opacity: 0;
+  }
+}
