@@ -7,7 +7,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { experience } from "../data/content";
+import { experience } from "../data/experience";
 import CertLightbox from "./CertLightbox";
 
 const ease = [0.22, 1, 0.36, 1];

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -7,7 +7,10 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { projects, githubProfile } from "../data/content";
+import { githubProfile } from "../data/content";
+import { projects } from "../data/projects";
+
+const CloudProjects = lazy(() => import("./CloudProjects"));
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -266,6 +269,10 @@ export default function Projects() {
             <Card key={p.title} project={p} index={i} />
           ))}
         </div>
+
+        <Suspense fallback={null}>
+          <CloudProjects />
+        </Suspense>
 
         <div className="mt-20 rounded-2xl border border-dashed border-white/20 p-8 text-center md:mt-28 md:p-12">
           <p className="font-serif text-2xl italic text-white/80 md:text-3xl">

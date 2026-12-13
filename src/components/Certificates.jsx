@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { certificates } from "../data/content";
+import { certificates } from "../data/certificates";
 import CertLightbox from "./CertLightbox";
 
 const ease = [0.22, 1, 0.36, 1];

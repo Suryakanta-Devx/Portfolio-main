@@ -18,22 +18,33 @@ export default function Navbar({ ready }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* highlight the section that is on screen */
+  /* highlight the section that is on screen (re-binds when lazy sections mount) */
   useEffect(() => {
-    const els = navLinks
-      .map((l) => document.querySelector(l.href))
-      .filter(Boolean);
-    if (!els.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let io;
+    const observe = () => {
+      if (io) io.disconnect();
+      const els = navLinks
+        .map((l) => document.querySelector(l.href))
+        .filter(Boolean);
+      if (!els.length) return;
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) setActive(`#${e.target.id}`);
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px" }
+      );
+      els.forEach((el) => io.observe(el));
+    };
+    observe();
+    const main = document.querySelector("main");
+    const mo = main ? new MutationObserver(observe) : null;
+    if (mo && main) mo.observe(main, { childList: true });
+    return () => {
+      if (io) io.disconnect();
+      if (mo) mo.disconnect();
+    };
   }, []);
 
   /* mobile menu: Esc closes it, page does not scroll behind it */
@@ -71,13 +82,13 @@ export default function Navbar({ ready }) {
           SURYAKANTA
         </a>
 
-        <nav aria-label="Primary" className="hidden gap-6 lg:flex xl:gap-8">
+        <nav aria-label="Primary" className="hidden gap-4 lg:flex xl:gap-7">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
               aria-current={active === l.href ? "true" : undefined}
-              className={`text-[11px] font-medium uppercase tracking-wider transition hover:text-lime ${
+              className={`whitespace-nowrap text-[11px] font-medium uppercase tracking-wider transition hover:text-lime ${
                 active === l.href ? "text-lime" : "text-white/85"
               }`}
             >

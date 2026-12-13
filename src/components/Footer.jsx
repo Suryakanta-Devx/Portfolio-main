@@ -71,12 +71,12 @@ export default function Footer() {
       <div className="mt-14 grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-2 md:mt-20 md:grid-cols-3">
         <div>
           <p className="text-xs uppercase tracking-wider text-white/40">Navigate</p>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
             {links.map((n) => (
-              <li key={n.href}>
+              <li key={n.href} className="min-w-0">
                 <a
                   href={n.href}
-                  className="text-lg text-white/80 transition hover:text-lime"
+                  className="block truncate text-base text-white/80 transition hover:text-lime md:text-lg"
                 >
                   {n.label}
                 </a>
