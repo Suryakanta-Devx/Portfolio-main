@@ -103,3 +103,56 @@ export function FlowerBackdrop() {
     </svg>
   );
 }
+
+/** Decorative SVG cumulus cloud contours and mesh nodes rendered behind the Cloud Pattern. */
+export function CloudBackdrop() {
+  return (
+    <svg
+      viewBox="0 0 1200 780"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-40"
+    >
+      <defs>
+        <linearGradient id="cloud-fill" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.18" />
+          <stop offset="50%" stopColor="#c6ff00" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.14" />
+        </linearGradient>
+        <linearGradient id="cloud-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.5" />
+          <stop offset="50%" stopColor="#c6ff00" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.5" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer atmospheric cumulus silhouette */}
+      <path
+        d="M170 685 C65 685, 30 555, 110 465 C90 330, 215 225, 350 260 C410 90, 565 45, 675 105 C775 45, 920 110, 945 255 C1070 245, 1170 345, 1125 470 C1185 565, 1120 685, 1015 685 Z"
+        fill="url(#cloud-fill)"
+        stroke="url(#cloud-stroke)"
+        strokeWidth="2.2"
+      />
+
+      {/* Inner dashed secondary billow arc */}
+      <path
+        d="M235 640 C155 640, 125 545, 185 470 C175 365, 275 290, 385 315 C435 170, 565 135, 660 185 C745 140, 865 190, 885 305 C985 295, 1060 375, 1030 475 C1075 550, 1025 640, 945 640 Z"
+        fill="none"
+        stroke="#38bdf8"
+        strokeOpacity="0.22"
+        strokeDasharray="8 10"
+        strokeWidth="1.5"
+      />
+
+      {/* Subtle cloud mesh ribs connecting Left, Summit, Right lobes */}
+      <g stroke="#c6ff00" strokeOpacity="0.16" strokeWidth="1.2" fill="none">
+        <path d="M220 420 Q410 210 600 180 Q790 210 980 420" />
+        <path d="M160 540 Q600 470 1040 540" />
+        <line x1="600" y1="115" x2="600" y2="685" strokeDasharray="5 8" />
+      </g>
+
+      {/* Horizon baseline anchor */}
+      <line x1="90" y1="688" x2="1110" y2="688" stroke="url(#cloud-stroke)" strokeOpacity="0.35" strokeWidth="2" />
+    </svg>
+  );
+}

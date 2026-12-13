@@ -108,10 +108,40 @@ function CenterGlyph({ type, stroke }) {
   }
 }
 
-/** Lightweight hexagonal SVG developer badge tailored to each Google Developer category. */
-export default function BadgeSvg({ type = "ai-agent", className = "size-14 shrink-0" }) {
+/** Renders an official Builder_BATCHES badge logo image, with hexagonal SVG fallback. */
+export default function BadgeSvg({
+  src,
+  clipCircle = false,
+  type = "ai-agent",
+  className = "size-16 shrink-0",
+}) {
   const uid = useId();
   const t = themes[type] || themes["ai-agent"];
+
+  if (src) {
+    return (
+      <span
+        className={`inline-flex items-center justify-center ${
+          clipCircle
+            ? "overflow-hidden rounded-full border border-white/15 bg-white"
+            : ""
+        } ${className}`}
+        aria-hidden="true"
+      >
+        <img
+          src={encodeURI(src)}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full object-contain ${
+            clipCircle
+              ? "scale-[1.24]"
+              : "drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
+          }`}
+        />
+      </span>
+    );
+  }
 
   return (
     <svg

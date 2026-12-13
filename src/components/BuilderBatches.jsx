@@ -70,7 +70,12 @@ function LearningCore({ pattern }) {
                 : "rounded-[0.75rem_2rem_0.75rem_2rem]"
             }`}
           >
-            <BadgeSvg type={item.badgeType} className="size-14 shrink-0" />
+            <BadgeSvg
+              src={item.badgeSrc}
+              clipCircle={item.badgeClipCircle}
+              type={item.badgeType}
+              className="size-16 shrink-0"
+            />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wider text-white/45">
                 <span className="text-lime">{item.platform}</span>
@@ -106,7 +111,12 @@ function BatchCard({ item, index, shapeClass }) {
       className={`flex flex-col border border-white/15 bg-[#0b0b0b]/95 p-5 backdrop-blur transition hover:border-lime/50 ${shapeClass}`}
     >
       <div className="flex items-start gap-4">
-        <BadgeSvg type={item.badgeType} className="size-14 shrink-0" />
+        <BadgeSvg
+          src={item.badgeSrc}
+          clipCircle={item.badgeClipCircle}
+          type={item.badgeType}
+          className="size-16 shrink-0"
+        />
         <div className="min-w-0 flex-1">
           <span className="inline-block rounded-full border border-white/15 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-lime">
             {item.date}

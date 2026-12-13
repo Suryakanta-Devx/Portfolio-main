@@ -4,6 +4,7 @@ export const learningActivities = [
     date: "Aug 11, 2026",
     url: "https://codelabs.developers.google.com/codelabs/bigquery-data-science-notebooks",
     badgeType: "cloud",
+    badgeSrc: "/Builder Batches logo/learnings.svg",
     platform: "Google Codelabs",
     description:
       "Completed learning activity on AI-assisted data science workflows with BigQuery notebooks.",
@@ -13,6 +14,7 @@ export const learningActivities = [
     date: "Dec 29, 2024",
     url: "https://developer.android.com/courses/quizzes/jetpack-compose-for-android-developers-1/jetpack-compose-for-android-developers-1",
     badgeType: "android",
+    badgeSrc: "/Builder Batches logo/badge (12).svg",
     platform: "Android Developers",
     description:
       "Completed the Jetpack Compose essentials course quiz and pathway for Android developers.",
@@ -25,6 +27,7 @@ export const builderBatches = [
     date: "Earned Apr 1, 2026",
     category: "solutions",
     badgeType: "ai-agent",
+    badgeSrc: "/Builder Batches logo/badge.svg",
     description:
       "Level up your agent building skills with GEAR. Go from prototyping to deploying secure, enterprise-grade agents with hands-on training and guidance from Google experts.",
   },
@@ -33,6 +36,7 @@ export const builderBatches = [
     date: "Earned Jul 30, 2026",
     category: "solutions",
     badgeType: "ai-agent",
+    badgeSrc: "/Builder Batches logo/badge (5).svg",
     description:
       "You completed a GEAR learning path covering the skills, tools, and other elements you need to create AI agents at scale.",
   },
@@ -41,6 +45,7 @@ export const builderBatches = [
     date: "Earned Aug 27, 2026",
     category: "solutions",
     badgeType: "maps",
+    badgeSrc: "/Builder Batches logo/badge (4).svg",
     description: "Member of Google Maps Platform Innovators.",
   },
   {
@@ -49,6 +54,7 @@ export const builderBatches = [
     date: "Earned Aug 27, 2026",
     category: "solutions",
     badgeType: "solution",
+    badgeSrc: "/Builder Batches logo/badge (11).svg",
     description:
       "Completed the 4 activities of the Living Canvas, a web-based puzzle game powered by Generative AI solution.",
     links: [
@@ -64,6 +70,7 @@ export const builderBatches = [
     date: "Earned Aug 27, 2026",
     category: "solutions",
     badgeType: "solution",
+    badgeSrc: "/Builder Batches logo/badge (11).svg",
     description:
       "Passed the quiz for the Living Canvas, a web-based puzzle game powered by Generative AI solution.",
   },
@@ -73,6 +80,7 @@ export const builderBatches = [
     date: "Earned Aug 27, 2026",
     category: "solutions",
     badgeType: "solution",
+    badgeSrc: "/Builder Batches logo/badge (11).svg",
     description:
       "Started the Living Canvas, a web-based puzzle game powered by Generative AI solution.",
     links: [
@@ -87,6 +95,7 @@ export const builderBatches = [
     date: "Earned Jul 3, 2025",
     category: "solutions",
     badgeType: "solution",
+    badgeSrc: "/Builder Batches logo/badge (2).svg",
     description:
       "Completed the 4 activities of the Agentic Barista app solution.",
     links: [
@@ -113,6 +122,7 @@ export const builderBatches = [
     date: "Earned Jul 3, 2025",
     category: "solutions",
     badgeType: "solution",
+    badgeSrc: "/Builder Batches logo/badge (2).svg",
     description: "Started the Agentic Barista app solution.",
     links: [
       {
@@ -126,6 +136,8 @@ export const builderBatches = [
     date: "Earned Aug 27, 2026",
     category: "solutions",
     badgeType: "cloud",
+    badgeSrc: "/Builder Batches logo/badge (7).svg",
+    badgeClipCircle: true,
     description:
       "Prepare for your Google Cloud certification exam in a no-cost, up to 9-week guided cohort with instructor-led training and technical mentorship.",
   },
@@ -134,6 +146,7 @@ export const builderBatches = [
     date: "Earned Apr 6, 2026",
     category: "solutions",
     badgeType: "cloud",
+    badgeSrc: "/Builder Batches logo/learnings.svg",
     description: "Earn this badge when you start your journey on Google Skills.",
   },
   {
@@ -141,6 +154,7 @@ export const builderBatches = [
     date: "Earned Aug 17, 2026",
     category: "android",
     badgeType: "android",
+    badgeSrc: "/Builder Batches logo/badge.png",
     description:
       "Accelerate your productivity in the official IDE for Android app development.",
   },
@@ -149,6 +163,7 @@ export const builderBatches = [
     date: "Earned Oct 29, 2025",
     category: "android",
     badgeType: "android",
+    badgeSrc: "/Builder Batches logo/badge (1).svg",
     description: "I use Android Studio.",
   },
   {
@@ -156,6 +171,7 @@ export const builderBatches = [
     date: "Earned Dec 29, 2024",
     category: "android",
     badgeType: "android",
+    badgeSrc: "/Builder Batches logo/badge (12).svg",
     description: "Completed the 'Compose essentials' learning pathway and quiz.",
     links: [
       {
@@ -169,6 +185,7 @@ export const builderBatches = [
     date: "Earned Apr 9, 2025",
     category: "android",
     badgeType: "event",
+    badgeSrc: "/Builder Batches logo/badge (3).svg",
     description: "Registered for Google I/O 2025 digital event.",
   },
   {
@@ -176,6 +193,7 @@ export const builderBatches = [
     date: "Earned Dec 26, 2024",
     category: "android",
     badgeType: "event",
+    badgeSrc: "/Builder Batches logo/created_profile.svg",
     description: "Joined the Google Developer Program.",
   },
   {
@@ -183,6 +201,7 @@ export const builderBatches = [
     date: "Earned Jul 19, 2026",
     category: "gdg",
     badgeType: "gdg",
+    badgeSrc: "/Builder Batches logo/badge (6).svg",
     description: "Joined GDG on Campus KCA University - Nairobi, Kenya.",
   },
   {
@@ -190,6 +209,7 @@ export const builderBatches = [
     date: "Earned Apr 2, 2026",
     category: "gdg",
     badgeType: "gdg",
+    badgeSrc: "/Builder Batches logo/badge (8).svg",
     description:
       "Joined GDG on Campus National Institute of Technology - Rourkela, India.",
   },
@@ -198,6 +218,7 @@ export const builderBatches = [
     date: "Earned Mar 23, 2026",
     category: "gdg",
     badgeType: "gdg",
+    badgeSrc: "/Builder Batches logo/badge (10).svg",
     description: "Joined a Google Developer Group.",
   },
   {
@@ -205,6 +226,7 @@ export const builderBatches = [
     date: "Earned Mar 23, 2026",
     category: "gdg",
     badgeType: "gdg",
+    badgeSrc: "/Builder Batches logo/badge (10).svg",
     description: "Joined GDG Cloud Southlake.",
   },
   {
@@ -212,6 +234,7 @@ export const builderBatches = [
     date: "Earned Mar 23, 2026",
     category: "gdg",
     badgeType: "gdg",
+    badgeSrc: "/Builder Batches logo/badge (9).svg",
     description:
       "Joined GDG on Campus Cambrian College - Sudbury, Canada.",
   },
@@ -220,6 +243,7 @@ export const builderBatches = [
     date: "Earned Feb 23, 2026",
     category: "gdg",
     badgeType: "gdg",
+    badgeSrc: "/Builder Batches logo/badge (10).svg",
     description:
       "I've discovered and signed up a Google Developer Group account.",
   },
