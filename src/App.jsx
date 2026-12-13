@@ -7,6 +7,8 @@ import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Marquee from "./components/Marquee";
 
+const VoiceModule = lazy(() => import("./components/VoiceModule"));
+
 const Services = lazy(() => import("./components/Services"));
 const Projects = lazy(() => import("./components/Projects"));
 const Experience = lazy(() => import("./components/Experience"));
@@ -61,6 +63,9 @@ export default function App() {
       </main>
       <Suspense fallback={null}>
         <Footer />
+      </Suspense>
+      <Suspense fallback={null}>
+        <VoiceModule ready={!loading} />
       </Suspense>
     </>
   );

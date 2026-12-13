@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 import { Play, Square } from "lucide-react";
 import { introText } from "../data/content";
+import { useVoiceModule } from "../hooks/useVoiceModule";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -190,27 +191,13 @@ function SpeakingText({ active }) {
   );
 }
 
-function pickVoice() {
-  const list = window.speechSynthesis.getVoices();
-  return (
-    list.find((v) => v.lang === "en-IN") ||
-    list.find((v) => v.lang === "en-GB") ||
-    list.find((v) => v.lang === "en-US") ||
-    list.find((v) => v.lang.startsWith("en")) ||
-    null
-  );
-}
-
 export default function Intro() {
   const reduce = useReducedMotion();
   const [imgFailed, setImgFailed] = useState(false);
 
   /* ---------- voice intro ---------- */
-  const [canSpeak] = useState(
-    () =>
-      Boolean(AUDIO_SRC) ||
-      (typeof window !== "undefined" && "speechSynthesis" in window)
-  );
+  const { supported: voiceSupported, speak, cancel } = useVoiceModule();
+  const canSpeak = Boolean(AUDIO_SRC) || voiceSupported;
   const [playing, setPlaying] = useState(false);
   const [active, setActive] = useState(-1);
   const runId = useRef(0);
@@ -234,17 +221,13 @@ export default function Intro() {
 
   const stop = useCallback(() => {
     runId.current += 1;
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    cancel();
     if (audioRef.current) audioRef.current.pause();
     finish();
-  }, [finish]);
+  }, [cancel, finish]);
 
   const playTTS = (id) => {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const voice = pickVoice();
+    cancel();
     let n = 0;
     const next = () => {
       if (runId.current !== id) return;
@@ -253,28 +236,25 @@ export default function Intro() {
         return;
       }
       const s = sentences[n];
-      const u = new SpeechSynthesisUtterance(s.text);
-      if (voice) {
-        u.voice = voice;
-        u.lang = voice.lang;
-      } else {
-        u.lang = "en-IN";
-      }
-      u.rate = 0.95;
-      u.onstart = () => {
-        if (runId.current === id) setActive(wordAt(s.offset));
-      };
-      u.onboundary = (e) => {
-        if (runId.current === id) setActive(wordAt(s.offset + e.charIndex));
-      };
-      u.onend = () => {
-        n += 1;
-        next();
-      };
-      u.onerror = () => {
-        if (runId.current === id) finish();
-      };
-      synth.speak(u);
+      speak(s.text, {
+        source: "intro",
+        pitch: 1.1,
+        rate: 0.9,
+        volume: 1.0,
+        onStart: () => {
+          if (runId.current === id) setActive(wordAt(s.offset));
+        },
+        onBoundary: (e) => {
+          if (runId.current === id) setActive(wordAt(s.offset + e.charIndex));
+        },
+        onEnd: () => {
+          n += 1;
+          next();
+        },
+        onError: () => {
+          if (runId.current === id) finish();
+        },
+      });
     };
     next();
   };
@@ -354,18 +334,14 @@ export default function Intro() {
     if (!inView && playing) stop();
   }, [inView, playing, stop]);
 
-  /* warm up the browser voice list, and stop on leaving the page */
+  /* stop speech on leaving the page */
   useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.getVoices();
-    const warm = () => window.speechSynthesis.getVoices();
-    window.speechSynthesis.addEventListener("voiceschanged", warm);
+    const audio = audioRef.current;
     return () => {
-      window.speechSynthesis.removeEventListener("voiceschanged", warm);
-      window.speechSynthesis.cancel();
-      if (audioRef.current) audioRef.current.pause();
+      cancel();
+      if (audio) audio.pause();
     };
-  }, []);
+  }, [cancel]);
 
   return (
     <section
@@ -432,6 +408,7 @@ export default function Intro() {
                     type="button"
                     onClick={toggleVoice}
                     aria-pressed={playing}
+                    data-desc="Click to play or stop Suryakanta's voice introduction"
                     className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition ${playing
                         ? "bg-white text-black"
                         : "animate-pulse bg-lime text-black hover:bg-white"
